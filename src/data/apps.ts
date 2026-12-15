@@ -58,7 +58,7 @@ export const apps: Record<string, AppInfo> = {
     releaseDate: appStore.pawsteps.releaseDate,
     appStoreId: appStore.pawsteps.id,
     appStoreUrl: 'https://apps.apple.com/jp/app/id6747422609',
-    pages: { support: true, privacy: true, terms: true, tokushoho: false },
+    pages: { support: true, privacy: true, terms: true, tokushoho: true },
     released: true,
   },
   omiya: {
