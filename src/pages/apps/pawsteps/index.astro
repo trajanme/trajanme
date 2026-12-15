@@ -3,17 +3,36 @@ import AppLayout from '../../../layouts/AppLayout.astro';
 import { apps } from '../../../data/apps';
 
 const app = apps.pawsteps;
+const quizUrl = 'https://pawsteps-quiz.pages.dev/';
 
 const features = [
   { icon: 'ri-footprint-line', title: '歩くほど、毎日が進む', description: 'iPhoneのヘルスケアと連携して歩数を自動記録。午前・午後・1日のミッションや8,000歩のゴールが、散歩のきっかけになります。' },
-  { icon: 'ri-bear-smile-line', title: '10犬種と三毛猫、みんな無料', description: '柴犬、コーギー、フレンチブルドッグなど10犬種と三毛猫から相棒を選べます。歩数や時間帯、ごはん回数に合わせて反応やセリフも変化します。' },
+  { icon: 'ri-bear-smile-line', title: '15犬種と、猫も午もいる', description: '柴犬、コーギー、フレンチブルドッグ、豆柴など15犬種に、三毛猫と2026年限定の「午」も。歩数や時間帯、ごはん回数に合わせて反応やセリフも変化します。' },
   { icon: 'ri-heart-3-line', title: 'つづけたくなる仕掛け', description: 'ミッションでもらったごはんをあげたり、連続達成を伸ばしたり。数字だけでは終わらない、小さなコミュニケーションがあります。' },
-  { icon: 'ri-apple-line', title: 'Apple Watchでも一緒', description: '今日の歩数と連続達成日数を手元で確認。メイン画面の下では過去6日間の歩数と達成状況も見られます。3種類の文字盤コンプリケーションにも対応し、選んだ犬がWatchにもついてきます。' },
-  { icon: 'ri-layout-grid-line', title: 'ホーム画面ウィジェット', description: 'アプリを開かなくても、歩数・目標までの進み具合・犬からのひとことを確認できます。小・中サイズに対応しています。' },
-  { icon: 'ri-shield-check-line', title: '登録なしですぐ使える', description: 'アカウント作成もサブスクリプションも不要。歩数データはHealthKitと端末内で扱い、気軽に始められます。' },
+  { icon: 'ri-medal-line', title: '歩数の節目で、名札がもらえる', description: '累計歩数や連続達成の節目でバッジがもらえます。バッジは名札の形で、木・銅・銀・金の4段階。金を超えると虹色になります。' },
+  { icon: 'ri-apple-line', title: 'Apple Watchでも一緒', description: '今日の歩数と連続達成日数を手元で確認。過去6日間の歩数と達成状況も見られ、3種類の文字盤コンプリケーションにも対応します。' },
+  { icon: 'ri-shield-check-line', title: '登録なしですぐ使える', description: 'アカウント作成は不要。歩数データはHealthKitと端末内で扱い、気軽に始められます。' },
 ];
 
-const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア', 'ゴールデンレトリバー', 'ポメラニアン', 'トイプードル', 'チワワ', 'シベリアンハスキー', 'フレンチブルドッグ', 'ウェルシュ・コーギー', '三毛猫'];
+const gallery = [
+  { src: '/images/pawsteps/ios-home.webp', alt: '歩数と豆柴が表示されたホーム画面', caption: 'ホーム' },
+  { src: '/images/pawsteps/ios-lineup.webp', alt: '15犬種と猫と午のキャラクター一覧', caption: 'キャラクター' },
+  { src: '/images/pawsteps/ios-outfit.webp', alt: '冬の服に着せ替えた柴犬', caption: '着せ替え' },
+  { src: '/images/pawsteps/ios-badge.webp', alt: 'ミッションの進み具合と名札バッジ', caption: 'ミッションとバッジ' },
+  { src: '/images/pawsteps/ios-widget.webp', alt: 'ホーム画面のウィジェットとApple Watchの文字盤', caption: 'ウィジェット' },
+];
+
+const watch = [
+  { src: '/images/pawsteps/watch-app.webp', alt: 'Apple Watchのアプリ画面', caption: 'アプリ' },
+  { src: '/images/pawsteps/watch-face.webp', alt: 'Apple Watchの文字盤コンプリケーション', caption: '文字盤' },
+  { src: '/images/pawsteps/watch-history.webp', alt: 'Apple Watchの直近の歩数履歴', caption: '履歴' },
+];
+
+const news = [
+  { title: '推し活プランで着せ替え', description: '犬の着せ替えが加わり、推しの子を登録すると、その子の人気が開発者に届きます。リクエストでは、着せ替えしたいキャラクターや、まだいない犬種をお願いできます。' },
+  { title: 'バッジが名札に', description: '節目のバッジは、指でなぞると揺れる名札になりました。' },
+  { title: 'お知らせは会話の形に', description: 'お知らせは会話の形になり、話す相手を切り替えられます。ごはんをあげたときは、もぐもぐ食べてからお礼を言うようになりました。' },
+];
 ---
 
 <AppLayout appId="pawsteps">
@@ -23,24 +42,24 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
         <div class="flex items-center justify-center gap-3 md:justify-start">
           <img src={app.icon} alt="PawSteps アプリアイコン" class="h-16 w-16 rounded-2xl " />
           <div class="text-left">
-            <p class="text-sm font-bold tracking-wide text-primary">歩数計 × 犬キャラクター</p>
+            <p class="text-sm font-bold tracking-wide text-primary">歩数計 × かわいい相棒</p>
             <p class="text-xs text-gray-400">{app.version} · iPhone / Apple Watch</p>
           </div>
         </div>
-        <h1 class="mt-7 text-4xl font-bold leading-tight text-gray-900 md:text-5xl">今日も一緒に、<br />歩きにいこう。</h1>
+        <h1 class="mt-7 text-4xl font-bold leading-tight text-gray-900 md:text-5xl">歩くほど、<br />相棒が喜ぶ。</h1>
         <p class="mx-auto mt-5 max-w-xl leading-relaxed text-gray-600 md:mx-0">{app.description}</p>
-        {app.appStoreUrl && (
-          <div class="mt-8 flex justify-center md:justify-start">
+        <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          {app.appStoreUrl && (
             <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" class="button button-primary">App Storeで見る <span class="sr-only">（新しいタブ）</span><span aria-hidden="true">↗</span></a>
-          </div>
-        )}
+          )}
+          <a href="#quiz" class="button button-secondary">散歩タイプ診断をやってみる</a>
+        </div>
       </div>
 
-      <div class="relative mx-auto h-[330px] w-full max-w-md" aria-label="PawStepsの犬キャラクター">
-        <img src="/images/pawsteps-french-bulldog.png" alt="フレンチブルドッグ" class="absolute left-0 top-20 w-40 -rotate-6  sm:w-48" />
-        <img src="/images/pawsteps-shiba.png" alt="柴犬" class="absolute left-1/2 top-0 z-10 w-48 -translate-x-1/2  sm:w-56" />
-        <img src="/images/pawsteps-corgi.png" alt="ウェルシュ・コーギー" class="absolute right-0 top-24 w-40 rotate-6  sm:w-48" />
-        <div class="absolute bottom-1 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-surface px-5 py-2 text-sm font-bold text-gray-700  ">10犬種と三毛猫から選べます</div>
+      <div class="relative mx-auto h-[420px] w-full max-w-md" aria-label="PawStepsの画面">
+        <img src="/images/pawsteps/ios-lineup.webp" alt="15犬種と猫と午のキャラクター一覧" class="absolute left-0 top-12 w-40 -rotate-6 rounded-[1.75rem] shadow-xl sm:w-44" width="660" height="1434" />
+        <img src="/images/pawsteps/ios-home.webp" alt="歩数と豆柴が表示されたホーム画面" class="absolute left-1/2 top-0 z-10 w-48 -translate-x-1/2 rounded-[1.75rem] shadow-2xl sm:w-52" width="660" height="1434" />
+        <img src="/images/pawsteps/ios-outfit.webp" alt="冬の服に着せ替えた柴犬" class="absolute right-0 top-16 w-40 rotate-6 rounded-[1.75rem] shadow-xl sm:w-44" width="660" height="1434" />
       </div>
     </div>
   </section>
@@ -50,7 +69,7 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
       <div class="text-center">
         <p class="text-sm font-bold tracking-wider text-primary">WHY PAWSTEPS</p>
         <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">歩数を見るだけじゃない歩数計</h2>
-        <p class="mx-auto mt-4 max-w-2xl text-gray-500">相棒の犬と触れ合ううちに、いつもの一歩が楽しみへ変わっていきます。</p>
+        <p class="mx-auto mt-4 max-w-2xl text-gray-500">相棒と触れ合ううちに、いつもの一歩が楽しみへ変わっていきます。</p>
       </div>
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
@@ -65,29 +84,76 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
   </section>
 
   <section class="bg-[var(--app-bg)] py-16">
-    <div class="mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-[1.1fr_0.9fr]">
-      <div>
-        <p class="text-sm font-bold tracking-wider text-primary">iPHONE + APPLE WATCH</p>
-        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">歩数も相棒も、いつでも目の前に</h2>
-        <p class="mt-4 leading-relaxed text-gray-600">iPhoneのホーム画面ウィジェットでは、現在の歩数と犬からのひとことを表示。Apple Watchアプリと文字盤では、iPhoneが手元になくても今日の歩数や連続達成を確認できます。</p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          {['HealthKit連携', '小・中ウィジェット', 'Watchアプリ', '3種のコンプリケーション'].map((label) => <span class="rounded-full bg-surface px-3 py-1.5 text-xs font-medium text-gray-600 ">{label}</span>)}
-        </div>
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="text-center">
+        <p class="text-sm font-bold tracking-wider text-primary">SCREENSHOTS</p>
+        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">画面を見てみる</h2>
       </div>
-      <img src="/images/pawsteps-widget.png" alt="PawStepsのホーム画面ウィジェット" class="w-full rounded-3xl " loading="lazy" />
+      <ul class="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:justify-center" aria-label="PawStepsの画面一覧">
+        {gallery.map((shot) => (
+          <li class="w-44 shrink-0 snap-center sm:w-48">
+            <img src={shot.src} alt={shot.alt} class="w-full rounded-[1.75rem] shadow-lg" width="660" height="1434" loading="lazy" />
+            <p class="mt-3 text-center text-xs font-medium text-gray-500">{shot.caption}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="bg-surface py-16">
-    <div class="mx-auto max-w-4xl px-4 text-center">
-      <p class="text-sm font-bold tracking-wider text-primary">NEW IN {app.version}</p>
-      <h2 class="mt-2 text-2xl font-bold text-gray-900">もっと賑やかに、もっとその子らしく</h2>
-      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600">新しい仲間「三毛猫」が登場。2026年に1日でも目標を達成すると、2026年中だけの特別キャラクター「午」がもらえます。キャラクター画面には「干支」のコーナーも加わりました。</p>
-      <ul class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2" aria-label="選べるキャラクター">
-        {breeds.map((breed) => <li class="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs text-gray-600">{breed}</li>)}
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="text-center">
+        <p class="text-sm font-bold tracking-wider text-primary">APPLE WATCH</p>
+        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">手首でも、相棒と歩こう</h2>
+        <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600">Apple Watchアプリと文字盤では、iPhoneが手元になくても今日の歩数や連続達成を確認できます。過去6日間の歩数と達成状況も、手首で見られます。</p>
+      </div>
+      <ul class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {watch.map((shot) => (
+          <li class="mx-auto w-48 sm:w-full sm:max-w-[13rem]">
+            <img src={shot.src} alt={shot.alt} class="w-full rounded-2xl" width="422" height="514" loading="lazy" />
+            <p class="mt-3 text-center text-xs font-medium text-gray-500">{shot.caption}</p>
+          </li>
+        ))}
       </ul>
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        {['HealthKit連携', '小・中ウィジェット', 'Watchアプリ', '3種のコンプリケーション'].map((label) => <span class="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600">{label}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[var(--app-bg)] py-16">
+    <div class="mx-auto max-w-4xl px-4">
+      <div class="text-center">
+        <p class="text-sm font-bold tracking-wider text-primary">NEW IN v1.6.0</p>
+        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">もっと賑やかに、もっとその子らしく</h2>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {news.map((item) => (
+          <article class="rounded-2xl border border-gray-200 bg-surface p-6">
+            <h3 class="font-bold text-gray-900">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-500">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="bg-surface py-16">
+    <div class="mx-auto max-w-3xl px-4 text-center">
+      <p class="text-sm font-bold tracking-wider text-primary">QUIZ</p>
+      <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">あなたの散歩タイプ診断</h2>
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-gray-600">5つの質問で、あなたの歩き方の「かたち」がわかります。朝型？夜型？週末型？13タイプの動物で表します。アプリを入れていなくても、1分ほどで試せます。</p>
+      <p class="mt-3 text-xs text-gray-400">学術的な根拠にもとづく分類ではなく、歩くことを楽しむための「あそびの診断」です。</p>
+      <a href={quizUrl} target="_blank" rel="noopener noreferrer" class="button button-secondary mt-8">診断をはじめる <span class="sr-only">（新しいタブ）</span><span aria-hidden="true">↗</span></a>
+      <p class="mt-4 text-xs text-gray-400">診断の回答と結果は、個人を特定しない形で記録されます。くわしくは<a href="/apps/pawsteps/privacy/#quiz" class="underline">プライバシーポリシー</a>をご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="bg-[var(--app-bg)] py-16">
+    <div class="mx-auto max-w-3xl px-4 text-center">
+      <h2 class="text-2xl font-bold text-gray-900 md:text-3xl">今日も一緒に、歩きにいこう。</h2>
       {app.appStoreUrl && (
-        <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" class="mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-white  transition-opacity hover:opacity-90">App Storeで見る <i class="ri-arrow-right-up-line"></i></a>
+        <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" class="button button-primary mt-8">App Storeで見る <span class="sr-only">（新しいタブ）</span><span aria-hidden="true">↗</span></a>
       )}
     </div>
   </section>
