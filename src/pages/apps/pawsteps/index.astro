@@ -6,14 +6,14 @@ const app = apps.pawsteps;
 
 const features = [
   { icon: 'ri-footprint-line', title: '歩くほど、毎日が進む', description: 'iPhoneのヘルスケアと連携して歩数を自動記録。午前・午後・1日のミッションや8,000歩のゴールが、散歩のきっかけになります。' },
-  { icon: 'ri-bear-smile-line', title: '10犬種、みんな無料', description: '柴犬、コーギー、フレンチブルドッグなど10犬種から相棒を選べます。歩数や時間帯、ごはん回数に合わせて反応やセリフも変化します。' },
+  { icon: 'ri-bear-smile-line', title: '14犬種と三毛猫、みんな無料', description: '柴犬やコーギーなど14犬種に加え、三毛猫も無料で選べます。歩数や時間帯、ごはん回数に合わせて反応やセリフも変化します。' },
   { icon: 'ri-heart-3-line', title: 'つづけたくなる仕掛け', description: 'ミッションでもらったごはんをあげたり、連続達成を伸ばしたり。数字だけでは終わらない、小さなコミュニケーションがあります。' },
-  { icon: 'ri-apple-line', title: 'Apple Watchでも一緒', description: '今日の歩数と連続達成日数を手元で確認。3種類の文字盤コンプリケーションにも対応し、選んだ犬がWatchにもついてきます。' },
+  { icon: 'ri-apple-line', title: 'Apple Watchでも一緒', description: '今日の歩数と連続達成日数を手元で確認。3種類の文字盤コンプリケーションにも対応し、選んだ相棒がWatchにもついてきます。' },
   { icon: 'ri-layout-grid-line', title: 'ホーム画面ウィジェット', description: 'アプリを開かなくても、歩数・目標までの進み具合・犬からのひとことを確認できます。小・中サイズに対応しています。' },
   { icon: 'ri-shield-check-line', title: '登録なしですぐ使える', description: 'アカウント作成もサブスクリプションも不要。歩数データはHealthKitと端末内で扱い、気軽に始められます。' },
 ];
 
-const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア', 'ゴールデンレトリバー', 'ポメラニアン', 'トイプードル', 'チワワ', 'シベリアンハスキー', 'フレンチブルドッグ', 'ウェルシュ・コーギー'];
+const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア', 'ゴールデンレトリバー', 'ポメラニアン', 'トイプードル', 'チワワ', 'シベリアンハスキー', 'フレンチブルドッグ', 'ウェルシュ・コーギー', 'ミニチュアシュナウザー', 'ビーグル', 'マルチーズ', 'ボーダーコリー'];
 ---
 
 <AppLayout appId="pawsteps">
@@ -23,7 +23,7 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
         <div class="flex items-center justify-center gap-3 md:justify-start">
           <img src={app.icon} alt="PawSteps アプリアイコン" class="h-16 w-16 rounded-2xl " />
           <div class="text-left">
-            <p class="text-sm font-bold tracking-wide text-primary">歩数計 × 犬キャラクター</p>
+            <p class="text-sm font-bold tracking-wide text-primary">歩数計 × どうぶつキャラクター</p>
             <p class="text-xs text-gray-400">{app.version} · iPhone / Apple Watch</p>
           </div>
         </div>
@@ -40,7 +40,7 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
         <img src="/images/pawsteps-french-bulldog.png" alt="フレンチブルドッグ" class="absolute left-0 top-20 w-40 -rotate-6  sm:w-48" />
         <img src="/images/pawsteps-shiba.png" alt="柴犬" class="absolute left-1/2 top-0 z-10 w-48 -translate-x-1/2  sm:w-56" />
         <img src="/images/pawsteps-corgi.png" alt="ウェルシュ・コーギー" class="absolute right-0 top-24 w-40 rotate-6  sm:w-48" />
-        <div class="absolute bottom-1 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-surface px-5 py-2 text-sm font-bold text-gray-700  ">全10犬種から選べます</div>
+        <div class="absolute bottom-1 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-surface px-5 py-2 text-sm font-bold text-gray-700  ">14犬種と三毛猫から選べます</div>
       </div>
     </div>
   </section>
@@ -50,7 +50,7 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
       <div class="text-center">
         <p class="text-sm font-bold tracking-wider text-primary">WHY PAWSTEPS</p>
         <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">歩数を見るだけじゃない歩数計</h2>
-        <p class="mx-auto mt-4 max-w-2xl text-gray-500">相棒の犬と触れ合ううちに、いつもの一歩が楽しみへ変わっていきます。</p>
+        <p class="mx-auto mt-4 max-w-2xl text-gray-500">相棒と触れ合ううちに、いつもの一歩が楽しみへ変わっていきます。</p>
       </div>
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
@@ -69,7 +69,7 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
       <div>
         <p class="text-sm font-bold tracking-wider text-primary">iPHONE + APPLE WATCH</p>
         <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">歩数も相棒も、いつでも目の前に</h2>
-        <p class="mt-4 leading-relaxed text-gray-600">iPhoneのホーム画面ウィジェットでは、現在の歩数と犬からのひとことを表示。Apple Watchアプリと文字盤では、iPhoneが手元になくても今日の歩数や連続達成を確認できます。</p>
+        <p class="mt-4 leading-relaxed text-gray-600">iPhoneのホーム画面ウィジェットでは、現在の歩数と犬からのひとことを表示。Apple Watchアプリと文字盤では、iPhoneが手元になくても今日の歩数や連続達成を確認できます。Watchアプリのメイン画面では、過去6日間の歩数と達成状況も見られます。</p>
         <div class="mt-6 flex flex-wrap gap-2">
           {['HealthKit連携', '小・中ウィジェット', 'Watchアプリ', '3種のコンプリケーション'].map((label) => <span class="rounded-full bg-surface px-3 py-1.5 text-xs font-medium text-gray-600 ">{label}</span>)}
         </div>
@@ -80,9 +80,10 @@ const breeds = ['柴犬', 'ミニチュアダックス', 'ボストンテリア'
 
   <section class="bg-surface py-16">
     <div class="mx-auto max-w-4xl px-4 text-center">
-      <p class="text-sm font-bold tracking-wider text-primary">NEW IN {app.version}</p>
-      <h2 class="mt-2 text-2xl font-bold text-gray-900">もっと賑やかに、もっとその子らしく</h2>
-      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600">フレンチブルドッグとウェルシュ・コーギーが仲間入り。時間帯、今日の歩数、ごはん回数、8,000歩を一緒に達成した回数に応じて、犬ごとのセリフを楽しめるようになりました。</p>
+      <p class="text-sm font-bold tracking-wider text-primary">NEW IN v1.5.2</p>
+      <h2 class="mt-2 text-2xl font-bold text-gray-900">14犬種と三毛猫。年内限定で「午」も仲間に</h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600">犬たちに加えて、三毛猫も散歩の相棒に選べるようになりました。</p>
+      <p class="mx-auto mt-3 max-w-2xl leading-relaxed text-gray-600">2026年12月31日まで、2026年中に8,000歩を達成した日が1日でもあれば、キャラクター画面の「干支」で「午」を無料で迎えられます。アップデート前の記録も対象で、迎えた「午」は年明けも一緒に歩けます。</p>
       <ul class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2" aria-label="選べる犬種">
         {breeds.map((breed) => <li class="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs text-gray-600">{breed}</li>)}
       </ul>
