@@ -48,7 +48,7 @@ export const apps: Record<string, AppInfo> = {
     id: 'pawsteps',
     name: 'PawSteps',
     tagline: 'かわいい犬と歩く、習慣がつづく歩数計',
-    description: '10犬種のキャラクターと一緒に歩き、ミッションやごはん、日々変わるセリフを楽しみながら健康習慣を育てる歩数計アプリです。',
+    description: '14犬種と三毛猫から相棒を選び、ミッションやごはん、日々変わるセリフを楽しみながら健康習慣を育てる歩数計アプリです。',
     color: 'pawsteps',
     bgColor: 'pawsteps-bg',
     icon: '/images/pawsteps-icon.png',
