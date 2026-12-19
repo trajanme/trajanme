@@ -30,7 +30,7 @@ const watch = [
 
 const plans = [
   { name: '無料', price: '¥0', features: ['歩く・続ける・育てる基本機能', 'キャラクターを選ぶ', '目標歩数の設定'] },
-  { name: '推し活(ライト)', price: '¥100 / 月（税込）', features: ['犬の着せ替え', '推しの登録', '開発ノート', '応援者バッジ'] },
+  { name: '推し活(ライト)', price: '¥100 / 月（税込）', recommended: true, features: ['犬の着せ替え', '推しの登録', '開発ノート', '応援者バッジ'] },
   { name: '推し活(がっつり)', price: '¥500 / 月（税込）', features: ['ライトの内容すべて', '月1回のリクエスト（使わなかった分は貯まります）'] },
 ];
 
@@ -153,7 +153,8 @@ const news = [
       </div>
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {plans.map((plan) => (
-          <div class="rounded-xl border border-gray-200 bg-surface p-6">
+          <div class:list={['rounded-xl border bg-surface p-6', plan.recommended ? 'border-primary' : 'border-gray-200']}>
+            {plan.recommended && <span class="mb-3 inline-block rounded-full bg-primary px-3 py-0.5 text-xs font-medium text-white">おすすめ</span>}
             <h3 class="text-lg font-bold text-gray-900">{plan.name}</h3>
             <p class="mt-1 text-xl font-bold text-primary">{plan.price}</p>
             <ul class="mt-4 space-y-2">
