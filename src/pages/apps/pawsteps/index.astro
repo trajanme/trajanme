@@ -44,6 +44,14 @@ const planRows = [
   { label: '月1回のリクエスト（使わなかった分は貯まります）', values: [false, false, true] },
 ];
 
+const paidFeatures = [
+  { plan: 'ライト・がっつり', title: '犬の着せ替え', description: '冬の服など、犬を着せ替えて楽しめます。いつもの相棒が、おでかけ仕様に。', image: '/images/pawsteps/paid-outfit.webp', imageAlt: '冬の服に着せ替えた柴犬', round: true },
+  { plan: 'ライト・がっつり', title: '推しの登録', description: '好きな子を推しに登録すると、応援しているその子の人気が開発者に届きます。', image: '/images/pawsteps/paid-oshi.webp', imageAlt: '推しに登録したシベリアンハスキーの表示' },
+  { plan: 'ライト・がっつり', title: '開発ノート', description: 'PawStepsの開発の様子を、開発ノートで読めます。', icon: 'ri-book-open-line' },
+  { plan: 'ライト・がっつり', title: '応援者バッジ', description: 'プランで応援してくれている印として、応援者バッジがつきます。', icon: 'ri-award-line' },
+  { plan: 'がっつり', title: '月1回のリクエスト', description: '着せ替えしたいキャラクターや、まだいない犬種をお願いできます。使わなかった分は貯まります。', image: '/images/pawsteps/paid-request.webp', imageAlt: 'リクエストを送る。残り4回の表示', note: 'リクエストの実現をお約束するものではありません。' },
+];
+
 const news = [
   { title: '目標歩数を自分で決められる', description: '1日の目標を6,000〜12,000歩（500歩刻み）で設定できます。変更は翌日から反映されます。' },
   { title: '相棒が見直しをおすすめ', description: '直近7日間の結果に合わせて、相棒が目標の見直しをおすすめします。' },
@@ -193,6 +201,40 @@ const news = [
     </div>
   </section>
 
+  <section id="paid-features" class="bg-surface py-16 md:py-20" aria-labelledby="paid-features-title">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold tracking-wider text-primary">推し活プラン</p>
+          <h2 id="paid-features-title" class="mt-2 text-2xl font-bold text-balance text-gray-900 md:text-3xl">応援すると、もっと楽しい。</h2>
+        </div>
+        <div class="hidden shrink-0 gap-2 sm:flex">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="前の機能" disabled><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="次の機能"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+    <ul class="gallery-scroll feature-carousel mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6" aria-label="推し活プランの機能一覧" tabindex="0" data-carousel>
+      {paidFeatures.map((item) => (
+        <li class="feature-slide w-[17rem] shrink-0 snap-start sm:w-80">
+          <article class="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[var(--app-bg)]">
+            <div class="flex h-44 items-center justify-center px-6">
+              {item.image
+                ? <img src={item.image} alt={item.imageAlt} class:list={['max-h-full', item.round ? 'h-32 w-32 rounded-full' : 'w-full rounded-2xl shadow-sm']} width="464" height="80" loading="lazy" />
+                : <span class="flex h-20 w-20 items-center justify-center rounded-full bg-surface"><i class={`${item.icon} text-4xl text-primary`} aria-hidden="true"></i></span>}
+            </div>
+            <div class="flex flex-1 flex-col px-6 pb-7">
+              <p class="text-xs font-bold tracking-wider text-primary">{item.plan}</p>
+              <h3 class="mt-2 text-xl font-bold text-balance text-gray-900">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">{item.description}</p>
+              {item.note && <p class="mt-3 text-xs text-gray-400">{item.note}</p>}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section id="quiz" class="bg-surface py-16">
     <div class="mx-auto max-w-3xl px-4 text-center">
       <p class="text-sm font-bold tracking-wider text-primary">QUIZ</p>
@@ -213,3 +255,22 @@ const news = [
     </div>
   </section>
 </AppLayout>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-carousel]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-carousel-next]');
+  if (track && prev && next) {
+    const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 320) + 16;
+    const behavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: behavior() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: behavior() }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
