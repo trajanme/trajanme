@@ -28,6 +28,12 @@ const watch = [
   { src: '/images/pawsteps/watch-history.webp', alt: 'Apple Watchの直近の歩数履歴', caption: '履歴' },
 ];
 
+const plans = [
+  { name: '無料', price: '¥0', features: ['歩く・続ける・育てる基本機能', 'キャラクターを選ぶ', '目標歩数の設定'] },
+  { name: '推し活(ライト)', price: '¥100 / 月（税込）', features: ['犬の着せ替え', '推しの登録', '開発ノート', '応援者バッジ'] },
+  { name: '推し活(がっつり)', price: '¥500 / 月（税込）', features: ['ライトの内容すべて', '月1回のリクエスト（使わなかった分は貯まります）'] },
+];
+
 const news = [
   { title: '目標歩数を自分で決められる', description: '1日の目標を6,000〜12,000歩（500歩刻み）で設定できます。変更は翌日から反映されます。' },
   { title: '相棒が見直しをおすすめ', description: '直近7日間の結果に合わせて、相棒が目標の見直しをおすすめします。' },
@@ -135,6 +141,33 @@ const news = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section id="plans" class="py-16">
+    <div class="mx-auto max-w-4xl px-4">
+      <div class="text-center">
+        <p class="text-sm font-bold tracking-wider text-primary">PLANS</p>
+        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">プラン</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-gray-600">基本の機能は無料です。「推し活プラン」は、好きな子を応援したい方向けの任意の月額プランです。</p>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {plans.map((plan) => (
+          <div class="rounded-xl border border-gray-200 bg-surface p-6">
+            <h3 class="text-lg font-bold text-gray-900">{plan.name}</h3>
+            <p class="mt-1 text-xl font-bold text-primary">{plan.price}</p>
+            <ul class="mt-4 space-y-2">
+              {plan.features.map((f) => (
+                <li class="flex items-start gap-2 text-sm text-gray-600">
+                  <i class="ri-check-line mt-0.5 shrink-0 text-primary"></i>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-center text-xs leading-relaxed text-gray-400">有料プランは自動更新のサブスクリプションです。現在の期間の終了日の24時間前までに解約しない限り、自動的に更新されます。解約はiPhoneの設定アプリのサブスクリプションからいつでもできます。くわしくは<a href="/apps/pawsteps/tokushoho/" class="underline">特定商取引法に基づく表記</a>と<a href="/apps/pawsteps/terms/" class="underline">利用規約</a>をご覧ください。</p>
     </div>
   </section>
 
