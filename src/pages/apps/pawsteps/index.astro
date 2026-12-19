@@ -6,7 +6,7 @@ const app = apps.pawsteps;
 const quizUrl = 'https://pawsteps-quiz.pages.dev/';
 
 const features = [
-  { icon: 'ri-footprint-line', title: '歩くほど、毎日が進む', description: 'iPhoneのヘルスケアと連携して歩数を自動記録。午前・午後・1日のミッションや8,000歩のゴールが、散歩のきっかけになります。' },
+  { icon: 'ri-footprint-line', title: '歩くほど、毎日が進む', description: 'iPhoneのヘルスケアと連携して歩数を自動記録。午前・午後・1日のミッションや、自分で決めた目標歩数のゴールが、散歩のきっかけになります。' },
   { icon: 'ri-bear-smile-line', title: '15犬種と、猫も午もいる', description: '柴犬、コーギー、フレンチブルドッグ、豆柴など15犬種に、三毛猫と2026年限定の「午」も。歩数や時間帯、ごはん回数に合わせて反応やセリフも変化します。' },
   { icon: 'ri-heart-3-line', title: 'つづけたくなる仕掛け', description: 'ミッションでもらったごはんをあげたり、連続達成を伸ばしたり。数字だけでは終わらない、小さなコミュニケーションがあります。' },
   { icon: 'ri-medal-line', title: '歩数の節目で、名札がもらえる', description: '累計歩数や連続達成の節目でバッジがもらえます。バッジは名札の形で、木・銅・銀・金の4段階。金を超えると虹色になります。' },
@@ -29,9 +29,9 @@ const watch = [
 ];
 
 const news = [
-  { title: '推し活プランで着せ替え', description: '犬の着せ替えが加わり、推しの子を登録すると、その子の人気が開発者に届きます。リクエストでは、着せ替えしたいキャラクターや、まだいない犬種をお願いできます。' },
-  { title: 'バッジが名札に', description: '節目のバッジは、指でなぞると揺れる名札になりました。' },
-  { title: 'お知らせは会話の形に', description: 'お知らせは会話の形になり、話す相手を切り替えられます。ごはんをあげたときは、もぐもぐ食べてからお礼を言うようになりました。' },
+  { title: '目標歩数を自分で決められる', description: '1日の目標を6,000〜12,000歩（500歩刻み）で設定できます。変更は翌日から反映されます。' },
+  { title: '相棒が見直しをおすすめ', description: '直近7日間の結果に合わせて、相棒が目標の見直しをおすすめします。' },
+  { title: '推しに犬以外も選べる', description: '推しに、犬以外のキャラクターも選べるようになりました。' },
 ];
 ---
 
@@ -124,8 +124,8 @@ const news = [
   <section class="bg-[var(--app-bg)] py-16">
     <div class="mx-auto max-w-4xl px-4">
       <div class="text-center">
-        <p class="text-sm font-bold tracking-wider text-primary">NEW IN v1.6.0</p>
-        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">もっと賑やかに、もっとその子らしく</h2>
+        <p class="text-sm font-bold tracking-wider text-primary">NEW IN v1.6.1</p>
+        <h2 class="mt-2 text-2xl font-bold text-gray-900 md:text-3xl">目標歩数を、自分のペースで</h2>
       </div>
       <div class="mt-8 grid gap-5 md:grid-cols-3">
         {news.map((item) => (
