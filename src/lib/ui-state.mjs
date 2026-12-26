@@ -2,7 +2,7 @@
 export function artifactForPath(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const id = clean === '/' ? 'home' : clean.startsWith('/blog/') ? 'blog-article' : clean.slice(1).replaceAll('/', '-');
-  const landing = ['home', 'about', 'apps-pawsteps', 'apps-picolle', 'apps-omiya'].includes(id);
+  const landing = ['home', 'about', 'apps-pawsteps', 'apps-picolle', 'apps-nagalane', 'apps-omiya'].includes(id);
   return { id, recipe: landing ? 'expressive-brand' : id === 'contact' ? 'calm-consumer' : 'editorial-authority' };
 }
 

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "artifactId": "apps-nagalane-privacy",
+  "engineVersion": "5.0.0",
+  "engineRevision": "sha256:9bddb23ed24bad0c8feb95c8d9855de7d71468941cff8daa475b6fe066b2cd75",
+  "distributionIntegrity": "verified",
+  "selection": {
+    "agent": "codex",
+    "grammar": "editorial-reading",
+    "grammarSource": "built-in:editorial-reading",
+    "referenceContract": null,
+    "fallback": "editorial-reading",
+    "adapter": "product-ui",
+    "domain": "content",
+    "page": "detail",
+    "recipe": "editorial-authority",
+    "recipeSelection": "editorial-authority",
+    "palette": "quiet-mineral",
+    "paletteSelection": "quiet-mineral",
+    "paletteGeneration": null,
+    "tokenCanon": {
+      "source": "design/brand/tokens.json",
+      "format": "dtcg",
+      "sha256": "sha256:cad8c86fde0bc22767c22e16250fc813c819452cf5f934f21e844ed666931439",
+      "mode": "light",
+      "modeName": null
+    },
+    "profile": "none"
+  },
+  "inputs": [
+    {
+      "id": "project",
+      "path": ".styleseed/project.json",
+      "sha256": "sha256:a40781f11962c858a9da01e7402fd9e4576ee3b5a062c5a0d232b2e3d4e7128e",
+      "bytes": 10513
+    },
+    {
+      "id": "artifact",
+      "path": ".styleseed/artifacts/apps-nagalane-privacy.json",
+      "sha256": "sha256:e7e5ca425d1ee7e8fb4219adb28db9abc59034d5628e958deae9844965a61426",
+      "bytes": 1761
+    },
+    {
+      "id": "tokens",
+      "path": "design/brand/tokens.json",
+      "sha256": "sha256:cad8c86fde0bc22767c22e16250fc813c819452cf5f934f21e844ed666931439",
+      "bytes": 10103
+    }
+  ],
+  "sources": [
+    {
+      "id": "agent-execution",
+      "path": "catalog:agents",
+      "sha256": "sha256:7432f369c99d3d0b10a5c96d76b418b7dfbfb83e57a6b25e480f79ee86a1cd81",
+      "bytes": 358
+    },
+    {
+      "id": "core",
+      "path": "catalog:core",
+      "sha256": "sha256:c266458625238fc647b40eb15a80476ee116d3b8e4fbd9bee71db917f2c7a33d",
+      "bytes": 8400
+    },
+    {
+      "id": "grammar",
+      "path": "built-in:editorial-reading",
+      "sha256": "sha256:ff1f3ca417cb27454cc7d7dcf2d2b4454761b6a9d5709d4c19ad7b80faa39986",
+      "bytes": 991
+    },
+    {
+      "id": "adapter",
+      "path": "catalog:adapters/product-ui",
+      "sha256": "sha256:7b5b5c34b0b235dca329e6384ccb94c66ee65a348bbe7142277ae7bbda3c13b0",
+      "bytes": 714
+    },
+    {
+      "id": "domain",
+      "path": "catalog:domains/content",
+      "sha256": "sha256:e24193e09803166f299695aed866d31836137e2b45540bc9ad524ad96c2d7de0",
+      "bytes": 1381
+    },
+    {
+      "id": "page",
+      "path": "catalog:pages/detail",
+      "sha256": "sha256:379a0fb01c98674ff4dc048bd107bada304c12196398637abc70dd531d569bce",
+      "bytes": 910
+    },
+    {
+      "id": "recipe",
+      "path": "catalog:recipes/editorial-authority",
+      "sha256": "sha256:34887c03855fa416be0f2f21581029eac8e9d51d7f58f09164352bad1e7479dc",
+      "bytes": 1347
+    },
+    {
+      "id": "palette",
+      "path": "catalog:palettes/quiet-mineral",
+      "sha256": "sha256:77eff5b16791cdedcee81955ab47626b4fbc13d00280b4b235964db6ec7bdf77",
+      "bytes": 2947
+    },
+    {
+      "id": "spacing",
+      "path": "config:spacing",
+      "sha256": "sha256:5d9e0ebd734372ee04d59afb1a9a274f278f32bdd45c42d579936b72fb2e8b87",
+      "bytes": 2331
+    },
+    {
+      "id": "rules",
+      "path": "catalog:rules",
+      "sha256": "sha256:d942ccd311cf6802d0d96d2a9b0c0cf2bc07055d9e5c52534d0268d4431543ec",
+      "bytes": 10853
+    },
+    {
+      "id": "craft",
+      "path": "catalog:craft",
+      "sha256": "sha256:cf337a06f68960ee01e99fa734da2955fe67db990e7cda3fb1d2729acd0bd1bd",
+      "bytes": 4870
+    }
+  ],
+  "methodHash": "sha256:f17c74f4d33df278fdaa271b42935ee46432c6a80e62f8ad35dd47b5f208b8e2",
+  "validationHash": "sha256:7f06225cf0d450ab811b4ea585c1416e98085a24aacd63c95eb1d5330e4c099e",
+  "validationSlices": {
+    "target": "sha256:c92309cc4d80cea186ccbd1809066b5f53a063fb1d163e20b9c8e85343577c9f",
+    "implementation": "sha256:6cdcb934c27c89a4861b3c93b83eb905f4f9a2b42ec04295c97006d1f168c752",
+    "scoreFloor": "sha256:48449a14a4ff7d79bb7a1b6f3d488eba397c36ef25634c111b49baf362511afc",
+    "requiredRenders": "sha256:e2cbc22ce7be59d23cd2e88d6fdbc576aa98f69928e4ff1e61fda02e15ccca2f",
+    "temporal": "sha256:c5ec5a78d8447626a8d2c39addbf2843320eb8e491b9e7c1e92927a135b06bba",
+    "humanAcceptance": "sha256:b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+  },
+  "bundle": {
+    "kind": "bundle",
+    "path": ".styleseed/bundles/apps-nagalane-privacy.md",
+    "sha256": "sha256:b26d390e4276bf85f1229e1616eb5a96f40550ba82935668f46bf0240cebe794",
+    "bytes": 36099
+  },
+  "outputs": [
+    {
+      "kind": "bundle",
+      "path": ".styleseed/bundles/apps-nagalane-privacy.md",
+      "sha256": "sha256:b26d390e4276bf85f1229e1616eb5a96f40550ba82935668f46bf0240cebe794",
+      "bytes": 36099
+    },
+    {
+      "kind": "palette-json",
+      "path": ".styleseed/palettes/apps-nagalane-privacy.json",
+      "sha256": "sha256:410e870998ae3dc4a3e82881b66f763248e1e25c3bed0f2280d9af900d98afcf",
+      "bytes": 7734
+    },
+    {
+      "kind": "palette-css",
+      "path": ".styleseed/palettes/apps-nagalane-privacy.css",
+      "sha256": "sha256:0cdd1d2423b1bf91ebde4e97ea5350596e01417c2572280f94901c587c5108b1",
+      "bytes": 888
+    }
+  ]
+}

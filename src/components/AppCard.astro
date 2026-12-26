@@ -1,12 +1,11 @@
 ---
 import type { Platform } from '../data/apps';
-interface Props { name: string; tagline: string; color: string; href: string; platforms: Platform[]; icon: string; version?: string; }
-const { name, tagline, href, platforms, icon, version } = Astro.props;
-const walking = name === 'PawSteps';
+interface Props { name: string; tagline: string; color: string; href: string; platforms: Platform[]; icon: string; version?: string; status?: string; thumbnail?: { src: string; alt: string }; }
+const { name, tagline, href, platforms, icon, version, status, thumbnail } = Astro.props;
 ---
 <a href={href} class="product-card">
   <div class="product-card-media">
-    <img class="product-thumb" src={walking ? '/images/thumb-pawsteps.webp' : '/images/thumb-picolle.webp'} alt={walking ? 'PawSteps 歩くほど、相棒が喜ぶ。' : 'Picolle. こどもの作品を小さな美術館に。'} width="1200" height="675" loading="lazy" />
+    {thumbnail && <img class="product-thumb" src={thumbnail.src} alt={thumbnail.alt} width="1200" height="675" loading="lazy" />}
   </div>
-  <div class="product-card-content"><div class="product-card-title">{icon && <img src={icon} alt="" width="48" height="48" loading="lazy" />}<div><h3>{name}</h3><span class="product-meta">{platforms.join(' / ')}{version && ` · ${version}`}</span></div><span class="product-arrow" aria-hidden="true">↗</span></div><p>{tagline}</p><span class="text-link">詳しく見る <span aria-hidden="true">→</span></span></div>
+  <div class="product-card-content"><div class="product-card-title">{icon && <img src={icon} alt="" width="48" height="48" loading="lazy" />}<div><h3>{name}</h3><span class="product-meta">{platforms.join(' / ')}{version && ` · ${version}`}{status && ` · ${status}`}</span></div><span class="product-arrow" aria-hidden="true">↗</span></div><p>{tagline}</p><span class="text-link">詳しく見る <span aria-hidden="true">→</span></span></div>
 </a>

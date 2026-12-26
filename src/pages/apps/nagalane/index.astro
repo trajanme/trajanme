@@ -1,0 +1,89 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { apps } from '../../../data/apps';
+
+const app = apps.nagalane;
+const appUrl = 'https://app.nagalane.com';
+
+const features = [
+  {
+    title: '文章から業務フローの図を作る',
+    description: '業務の流れを文章で伝えると、AIが担当ごとの行に分けた図を提案します。内容を確かめてから反映します。',
+  },
+  {
+    title: '課題を図と結び付ける',
+    description: '現場の課題を付せんで集め、どの業務の話かを紐づけます。どの新しい案で解決するかも残せます。',
+  },
+  {
+    title: '版で管理する',
+    description: '現行の業務と新しい業務案を版として分けて残し、変わった箇所を確かめられます。',
+  },
+];
+
+// Screens captured with dummy data for a fictional furniture maker.
+const screens = [
+  { src: '/images/nagalane/overview.webp', width: 2320, height: 695, title: '業務の全体図', caption: '会社の業務を工程ごとに一覧します。', alt: '引き合い・見積から請求・入金まで、工程ごとに業務が並ぶ業務鳥瞰図' },
+  { src: '/images/nagalane/flow-current.webp', width: 2816, height: 497, title: '現行の業務フロー', caption: '担当ごとの行で、仕事の流れを描きます。', alt: '見積作成の現行の業務フロー図。お客様、営業担当、設計担当の行に分かれている' },
+  { src: '/images/nagalane/flow-new.webp', width: 2816, height: 604, title: '新しい業務案', caption: '新しい案を作ると、変わった箇所が分かります。', alt: '一部を見積エージェントに任せる新業務案のフロー図。変わった業務に「変更」の印が付いている' },
+  { src: '/images/nagalane/notes.webp', width: 2360, height: 1358, title: '課題と付せん', caption: '課題を付せんで集め、新しい案と結び付けます。', alt: '差戻しの基準や転記の間違いなど、課題の付せんが並ぶ一覧' },
+];
+---
+
+<AppLayout appId="nagalane">
+  <section class="py-16 md:py-24 bg-[var(--app-bg)]">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <img src={app.icon} alt="" width="96" height="96" class="w-24 h-24 rounded-2xl mx-auto" />
+
+      <h1 class="mt-6 text-3xl md:text-4xl font-bold text-gray-900">{app.name}</h1>
+      <p class="mt-1 text-xs text-gray-400">nagalane · 招待制の先行提供</p>
+      <p class="product-tagline mt-4 text-xl md:text-2xl font-bold text-gray-800">{app.tagline}</p>
+      <p class="mt-3 text-gray-500 max-w-xl mx-auto">{app.description}</p>
+
+      <div class="mt-8">
+        <a href={appUrl} target="_blank" rel="noopener noreferrer" class="button button-primary">招待された方はログイン <span class="sr-only">（新しいタブ）</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">できること</h2>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {features.map((feature) => (
+          <div class="p-6 rounded-xl border border-gray-200 bg-surface">
+            <h3 class="font-bold text-balance text-gray-900">{feature.title}</h3>
+            <p class="mt-2 text-sm text-gray-500">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-[var(--app-bg)]">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">画面</h2>
+      <p class="mt-2 text-sm text-gray-500 text-center">架空の会社のダミーデータで撮影した画面です。画像を押すと大きく表示します。</p>
+      <div class="mt-10 space-y-12">
+        {screens.map((screen) => (
+          <figure>
+            <figcaption class="mb-4">
+              <h3 class="font-bold text-gray-900">{screen.title}</h3>
+              <p class="mt-1 text-sm text-gray-500">{screen.caption}</p>
+            </figcaption>
+            <a href={screen.src} class="block rounded-xl border border-gray-200 bg-surface overflow-hidden">
+              <img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" class="w-full h-auto" />
+            </a>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-surface">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <p class="text-xl font-bold text-gray-900">コンサルタント向けの先行提供です。</p>
+      <p class="mt-2 text-sm text-gray-500">現在は招待した方にご利用いただいています。ご関心のある方はお問い合わせください。</p>
+      <div class="mt-6"><a href="/contact/" class="button button-secondary">お問い合わせ</a></div>
+    </div>
+  </section>
+</AppLayout>
