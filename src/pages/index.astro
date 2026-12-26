@@ -31,7 +31,7 @@ const latestPosts = allPosts.sort((a,b) => b.data.pubDate.valueOf() - a.data.pub
 
   <section id="apps" class="section-space site-container" aria-labelledby="apps-title">
     <div class="section-heading"><div><p class="eyebrow">暮らしに寄り添うアプリ</p><h2 id="apps-title">いつもの毎日に、<br class="mobile-break" />新しいきっかけを。</h2></div><p>自分や家族の「こうだったらいいのに」から<br class="desktop-break" />生まれたプロダクトです。</p></div>
-    <div class="product-grid">{releasedApps.map(app => <AppCard name={app.name} tagline={app.tagline} color={app.color} href={`/apps/${app.id}/`} platforms={app.platforms} icon={app.icon} version={app.version} />)}</div>
+    <div class="product-grid">{releasedApps.map(app => <AppCard name={app.name} tagline={app.tagline} color={app.color} href={`/apps/${app.id}/`} platforms={app.platforms} icon={app.icon} version={app.version} status={app.status} thumbnail={app.thumbnail} />)}</div>
     <a href="/apps/omiya/" class="upcoming-row"><span class="status-label">準備中</span><strong>omiya</strong><span>日本のおみやげ文化を世界へ</span><span aria-hidden="true">↗</span></a>
   </section>
 

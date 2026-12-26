@@ -84,6 +84,22 @@
     {
       "id": "home",
       "config": "home.json"
+    },
+    {
+      "id": "apps-nagalane",
+      "config": "apps-nagalane.json"
+    },
+    {
+      "id": "apps-nagalane-terms",
+      "config": "apps-nagalane-terms.json"
+    },
+    {
+      "id": "apps-nagalane-privacy",
+      "config": "apps-nagalane-privacy.json"
+    },
+    {
+      "id": "apps-nagalane-tokushoho",
+      "config": "apps-nagalane-tokushoho.json"
     }
   ]
 }
