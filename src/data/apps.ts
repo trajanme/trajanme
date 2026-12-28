@@ -71,7 +71,7 @@ export const apps: Record<string, AppInfo> = {
     id: 'nagalane',
     name: 'ナガレーン',
     tagline: '業務の流れを、文章から図に。',
-    description: 'コンサルタント向けに、顧客企業の業務フローを文章から図にし、課題と紐づけて版管理するクラウドサービスです。',
+    description: '事業者や、事業者を支援するコンサルタント向けに、業務フローを文章から図にし、課題と紐づけて版管理するクラウドサービスです。',
     color: 'nagalane',
     bgColor: 'nagalane-bg',
     icon: '/images/nagalane-icon.svg',
