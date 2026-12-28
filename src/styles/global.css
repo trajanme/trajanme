@@ -148,6 +148,9 @@ summary::-webkit-details-marker { display: none; }
 .upcoming-row > span:last-child { margin-left: auto; color: var(--forest); }
 .upcoming-row > span:nth-last-child(2) { color: var(--ink-muted); }
 .status-label, .tag { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--wakaba); color: var(--forest); font-size: 12px; font-weight: 500; }
+.business-section { border-top: 1px solid var(--line); }
+.consult-card { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: var(--space-4); padding: var(--space-8); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.consult-card > p { color: var(--ink-muted); font-size: 14px; }
 .journal-section { background: var(--surface); border-block: 1px solid var(--line); }
 .journal-list { border-top: 1px solid var(--line); }
 .journal-entry { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3) var(--space-6); align-items: start; padding-block: var(--space-6); border-bottom: 1px solid var(--line); text-decoration: none; }

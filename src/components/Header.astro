@@ -1,7 +1,7 @@
 ---
 import { releasedApps } from '../data/apps';
 const currentPath = Astro.url.pathname;
-const links = [{ href: '/about/', label: 'daywizzについて' }, { href: '/blog/', label: '活動の足跡' }, { href: '/contact/', label: 'お問い合わせ' }];
+const links = [{ href: '/about/', label: 'daywizzについて' }, { href: '/business/', label: '事業者支援' }, { href: '/blog/', label: '活動の足跡' }, { href: '/contact/', label: 'お問い合わせ' }];
 const active = (href: string) => currentPath === href || (href === '/blog/' && currentPath.startsWith(href));
 ---
 <header class="site-header">

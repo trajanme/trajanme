@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BusinessSupport from '../components/BusinessSupport.astro';
+import { businessTools } from '../data/apps';
+---
+<BaseLayout title="地域事業者の支援 - daywizz" description="地域の事業者の方の、IT・業務の仕組みづくりに取り組むdaywizzの支援事業です。">
+  <section class="section-space site-container">
+    <header class="page-intro"><p class="eyebrow">地域事業者の支援</p><h1>仕事の「困った」を、<br />続く仕組みに。</h1><p>コンサルティングで培ったIT・業務変革への理解と、AIを活用した少人数での開発を組み合わせます。つくって終わりではなく、続けられる仕組みまで整えることを大切にしています。</p></header>
+    <div class="mt-10"><h2 class="sr-only">ご相談とツール</h2><BusinessSupport tools={businessTools} /></div>
+  </section>
+</BaseLayout>

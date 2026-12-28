@@ -24,6 +24,8 @@ export interface AppInfo {
     tokushoho: boolean;
   };
   released: boolean;
+  // Tools for local businesses are listed apart from the everyday-life apps.
+  business?: boolean;
   thumbnail?: { src: string; alt: string };
   status?: string;
 }
@@ -80,6 +82,7 @@ export const apps: Record<string, AppInfo> = {
     released: true,
     thumbnail: { src: '/images/thumb-nagalane.webp', alt: 'ナガレーン 業務の流れを、文章から図に。' },
     status: '招待制の先行提供',
+    business: true,
   },
   omiya: {
     id: 'omiya',
@@ -98,6 +101,8 @@ export const apps: Record<string, AppInfo> = {
 
 export const appList = Object.values(apps);
 // Most recently updated first (ISO dates compare correctly as strings)
-export const releasedApps = appList
+export const releasedProducts = appList
   .filter(app => app.released)
   .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+export const releasedApps = releasedProducts.filter(app => !app.business);
+export const businessTools = releasedProducts.filter(app => app.business);
