@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppCard from '../components/AppCard.astro';
+import BusinessSupport from '../components/BusinessSupport.astro';
 import ParticleLandscape from '../components/ParticleLandscape.astro';
 import BlogPostCard from '../components/BlogPostCard.astro';
-import { releasedApps } from '../data/apps';
+import { releasedApps, businessTools } from '../data/apps';
 import { getCollection } from 'astro:content';
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const latestPosts = allPosts.sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0,3);
@@ -34,6 +35,11 @@ const latestPosts = allPosts.sort((a,b) => b.data.pubDate.valueOf() - a.data.pub
     <div class="product-grid">{releasedApps.map(app => <AppCard name={app.name} tagline={app.tagline} color={app.color} href={`/apps/${app.id}/`} platforms={app.platforms} icon={app.icon} version={app.version} status={app.status} thumbnail={app.thumbnail} />)}</div>
     <a href="/apps/omiya/" class="upcoming-row"><span class="status-label">準備中</span><strong>omiya</strong><span>日本のおみやげ文化を世界へ</span><span aria-hidden="true">↗</span></a>
   </section>
+
+  <section id="business" class="business-section section-space" aria-labelledby="business-title"><div class="site-container">
+    <div class="section-heading"><div><p class="eyebrow">地域事業者の支援</p><h2 id="business-title">仕事の「困った」を、<br class="mobile-break" />続く仕組みに。</h2></div><a href="/business/" class="text-link">支援の内容 <span aria-hidden="true">↗</span></a></div>
+    <BusinessSupport tools={businessTools} />
+  </div></section>
 
   <section class="journal-section section-space" aria-labelledby="journal-title"><div class="site-container">
     <div class="section-heading"><div><p class="eyebrow">日々の取り組みを、少しずつ</p><h2 id="journal-title">活動の足跡</h2></div><a href="/blog/" class="text-link">すべての記事 <span aria-hidden="true">↗</span></a></div>

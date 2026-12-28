@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { releasedApps } from '../data/apps';
+import { releasedProducts } from '../data/apps';
 ---
 <BaseLayout title="daywizzについて - daywizz" description="地域に、ちいさな魔法を。daywizzの思いと、代表・石川真太郎のプロフィール。">
   <section class="section-space site-container reading-page">
@@ -14,7 +14,7 @@ import { releasedApps } from '../data/apps';
     <section class="mt-12 border-t border-gray-200 pt-10" aria-labelledby="profile-title">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-center"><img src="/images/profile.jpg" alt="石川 真太郎" width="112" height="112" class="h-28 w-28 rounded-full object-cover" loading="lazy" /><div><p class="eyebrow">つくっている人</p><h2 id="profile-title" class="mt-2">石川 真太郎</h2><p class="text-sm text-gray-500">Shintaro Ishikawa / daywizz代表・ITコンサルタント</p></div></div>
       <p class="mt-6 text-gray-600">1990年生まれ、東京出身、兵庫県在住。ITコンサルタントとして企業のデジタル変革を支援する傍ら、個人でアプリを開発しています。3児の父として、日々の子育てや暮らしの中からアイデアを見つけ、形にしています。</p>
-      <div class="mt-8"><h3>これまでにつくったもの</h3><ul class="mt-4 space-y-3">{releasedApps.map(app => <li><a class="text-link" href={`/apps/${app.id}/`}>{app.name} <span aria-hidden="true">↗</span></a><p class="text-sm text-gray-500">{app.tagline}</p></li>)}</ul><p class="mt-4 text-sm text-gray-500"><a href="/apps/omiya/" class="underline">omiya</a>は、現在準備中です。</p></div>
+      <div class="mt-8"><h3>これまでにつくったもの</h3><ul class="mt-4 space-y-3">{releasedProducts.map(app => <li><a class="text-link" href={`/apps/${app.id}/`}>{app.name} <span aria-hidden="true">↗</span></a><p class="text-sm text-gray-500">{app.tagline}</p></li>)}</ul><p class="mt-4 text-sm text-gray-500"><a href="/apps/omiya/" class="underline">omiya</a>は、現在準備中です。</p></div>
       <div class="mt-8"><h3>技術・専門領域</h3><div class="mt-4 flex flex-wrap gap-2">{['システムアーキテクト','G検定','Next.js','Swift / SwiftUI','TypeScript','Supabase','Web開発','ITコンサルティング','個人開発'].map(skill => <span class="tag">{skill}</span>)}</div></div>
     </section>
     <div class="mt-12 border-t border-gray-200 pt-8"><a href="/contact/" class="button button-primary">お問い合わせ <span aria-hidden="true">↗</span></a><a href="/blog/" class="text-link ml-4">活動の足跡 <span aria-hidden="true">→</span></a></div>

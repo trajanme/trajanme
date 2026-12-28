@@ -1,0 +1,14 @@
+---
+import AppCard from './AppCard.astro';
+import type { AppInfo } from '../data/apps';
+interface Props { tools: AppInfo[]; }
+const { tools } = Astro.props;
+---
+<div class="product-grid">
+  <div class="consult-card">
+    <h3>IT・業務のご相談</h3>
+    <p>地域の事業者の方の、IT・業務の仕組みづくりに取り組んでいます。まだまとまっていないご相談も、まずはお聞かせください。</p>
+    <a href="/contact/" class="button button-secondary">相談する <span aria-hidden="true">↗</span></a>
+  </div>
+  {tools.map(app => <AppCard name={app.name} tagline={app.tagline} color={app.color} href={`/apps/${app.id}/`} platforms={app.platforms} icon={app.icon} version={app.version} status={app.status} thumbnail={app.thumbnail} />)}
+</div>
