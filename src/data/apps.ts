@@ -24,6 +24,10 @@ export interface AppInfo {
     tokushoho: boolean;
   };
   released: boolean;
+  // Tools for local businesses are listed apart from the everyday-life apps.
+  business?: boolean;
+  thumbnail?: { src: string; alt: string };
+  status?: string;
 }
 
 export const apps: Record<string, AppInfo> = {
@@ -43,6 +47,7 @@ export const apps: Record<string, AppInfo> = {
     appStoreUrl: 'https://apps.apple.com/jp/app/id6758279279',
     pages: { support: true, privacy: true, terms: true, tokushoho: true },
     released: true,
+    thumbnail: { src: '/images/thumb-picolle.webp', alt: 'Picolle. こどもの作品を小さな美術館に。' },
   },
   pawsteps: {
     id: 'pawsteps',
@@ -60,6 +65,24 @@ export const apps: Record<string, AppInfo> = {
     appStoreUrl: 'https://apps.apple.com/jp/app/id6747422609',
     pages: { support: true, privacy: true, terms: true, tokushoho: true },
     released: true,
+    thumbnail: { src: '/images/thumb-pawsteps.webp', alt: 'PawSteps 歩くほど、相棒が喜ぶ。' },
+  },
+  nagalane: {
+    id: 'nagalane',
+    name: 'ナガレーン',
+    tagline: '業務の流れを、文章から図に。',
+    description: '事業者や、事業者を支援するコンサルタント向けに、業務フローを文章から図にし、課題と紐づけて版管理するクラウドサービスです。',
+    color: 'nagalane',
+    bgColor: 'nagalane-bg',
+    icon: '/images/nagalane-icon.svg',
+    contactEmail: 'support@daywizz.com',
+    platforms: ['Web'],
+    releaseDate: '2026-12-27',
+    pages: { support: false, privacy: true, terms: true, tokushoho: true },
+    released: true,
+    thumbnail: { src: '/images/thumb-nagalane.webp', alt: 'ナガレーン 業務の流れを、文章から図に。' },
+    status: '招待制の先行提供',
+    business: true,
   },
   omiya: {
     id: 'omiya',
@@ -78,6 +101,8 @@ export const apps: Record<string, AppInfo> = {
 
 export const appList = Object.values(apps);
 // Most recently updated first (ISO dates compare correctly as strings)
-export const releasedApps = appList
+export const releasedProducts = appList
   .filter(app => app.released)
   .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
+export const releasedApps = releasedProducts.filter(app => !app.business);
+export const businessTools = releasedProducts.filter(app => app.business);

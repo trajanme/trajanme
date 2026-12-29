@@ -40,7 +40,9 @@ const lines = [
 if (changed.length === 0) {
   lines.push('Webサイトの掲載バージョンはApp Storeと一致しています。');
 } else {
-  lines.push('Webサイトの更新候補が見つかりました。各アプリの紹介文・機能・画像を確認後、スナップショットを更新してください。', '');
+  lines.push(shouldSync
+    ? 'App Storeの新しいバージョンを検出しました。マージ前に各アプリの紹介文・機能・画像を確認してください。'
+    : 'Webサイトの更新候補が見つかりました。各アプリの紹介文・機能・画像を確認後、スナップショットを更新してください。', '');
   for (const result of changed) {
     lines.push(
       `## ${result.name}`,
@@ -55,7 +57,9 @@ if (changed.length === 0) {
       '',
     );
   }
-  lines.push('更新後は `npm run check:app-store -- --sync` で `src/data/app-store.json` を同期し、`npm run build` で確認します。');
+  if (!shouldSync) {
+    lines.push('更新後は `npm run check:app-store -- --sync` で `src/data/app-store.json` を同期し、`npm run build` で確認します。');
+  }
 }
 
 const report = `${lines.join('\n')}\n`;

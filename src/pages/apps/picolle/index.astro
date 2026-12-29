@@ -48,7 +48,6 @@ const plans = [
     name: 'Free',
     price: '無料',
     features: [
-      '画質: 長辺2048px',
       '個展: 初回3個（毎月+1、上限10個）',
       '1個展あたり: 20作品',
       '個展共有: 5人まで',
@@ -57,13 +56,11 @@ const plans = [
   },
   {
     name: 'Premium',
-    price: '月額500円',
+    price: '月額300円',
     features: [
-      '画質: 長辺4096px',
       '個展: 最大50個',
       '1個展あたり: 100作品',
-      '子ども単位の共有',
-      '高画質画像: 長辺4096px',
+      '家族共有: 10人まで',
     ],
     recommended: true,
   },
@@ -207,7 +204,7 @@ const relatedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.p
       <div class="rounded-2xl border border-gray-200 bg-surface p-7 sm:p-9 ">
         <div class="flex flex-wrap items-center gap-3">
           <span class="rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">LATEST</span>
-          <span class="text-sm font-medium text-gray-500">{app.version} · 2026年7月5日</span>
+          <span class="text-sm font-medium text-gray-500">v1.3.0 · 2026年7月5日</span>
         </div>
         <h2 class="mt-4 text-2xl font-bold text-gray-900">作品が増えても、もっとサクサク</h2>
         <p class="mt-3 leading-relaxed text-gray-600">個展・作品・アーティスト一覧のデータ取得を見直し、読み込みを高速化しました。一度読み込んだ情報を活用するため、一覧と詳細を行き来するときもスムーズです。</p>

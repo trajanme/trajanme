@@ -1,13 +1,20 @@
-name: Check App Store updates
+name: Sync App Store versions
 
+# Opens a pull request when the App Store version differs from src/data/app-store.json.
+# The App Store is the trigger (not the app repositories' main) so that the site
+# never advertises a version that is not yet downloadable.
 on:
   schedule:
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  pull-requests: write
+
+concurrency:
+  group: app-store-sync
 
 jobs:
   check:
@@ -21,45 +28,48 @@ jobs:
         with:
           node-version: 22
 
-      - name: Compare published versions
-        id: compare
-        continue-on-error: true
-        run: npm run check:app-store -- --report "$RUNNER_TEMP/app-store-report.md"
+      - name: Sync published versions
+        run: npm run check:app-store -- --sync --report "$RUNNER_TEMP/app-store-report.md"
 
-      - name: Create or update notification issue
-        if: steps.compare.outcome == 'failure'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const title = 'App Storeの更新をWebサイトへ反映する';
-            const body = fs.readFileSync(`${process.env.RUNNER_TEMP}/app-store-report.md`, 'utf8');
-            const { data: issues } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              state: 'open',
-            });
-            const existing = issues.find((issue) => issue.title === title);
-            if (existing) {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: existing.number,
-                body,
-              });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title,
-                body,
-              });
-            }
-
-      - name: Fail on lookup errors
-        if: steps.compare.outcome == 'failure'
+      - name: Open a pull request for new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if grep -q "更新候補が見つかりました" "$RUNNER_TEMP/app-store-report.md"; then
+          if git diff --quiet -- src/data/app-store.json; then
             exit 0
           fi
-          exit 1
+
+          npm ci
+          npm run build
+
+          # One branch per version set, so manual edits on an open PR are never overwritten.
+          branch="auto/app-store-$(sha256sum src/data/app-store.json | cut -c1-10)"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "$branch already exists"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Sync App Store versions" -- src/data/app-store.json
+          git push origin "$branch"
+
+          {
+            echo "Automated sync of the published App Store versions. Merging deploys the site."
+            echo
+            echo "Before merging, update any feature copy on the app pages that this release changes."
+            echo
+            cat "$RUNNER_TEMP/app-store-report.md"
+          } > "$RUNNER_TEMP/pr-body.md"
+
+          title="Sync App Store versions"
+          if ! gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/pr-body.md"; then
+            # Repository settings can forbid Actions from creating PRs; notify with an issue instead.
+            {
+              echo "Open the pull request: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+              echo
+              cat "$RUNNER_TEMP/pr-body.md"
+            } > "$RUNNER_TEMP/issue-body.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue-body.md"
+          fi

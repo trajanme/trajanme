@@ -2,7 +2,7 @@
 import LegalLayout from '../../../layouts/LegalLayout.astro';
 ---
 
-<LegalLayout title="プライバシーポリシー" appId="picolle" lastUpdated="2026年2月19日">
+<LegalLayout title="プライバシーポリシー" appId="picolle" lastUpdated="2026年2月19日（改定日: 2026年12月28日）">
   <p>picolle.（以下「本アプリ」）は、picolle.運営（以下「運営者」）が提供する、お子さまの作品を撮影・保存・共有するiOSアプリケーションです。本プライバシーポリシーは、本アプリにおける個人情報の取り扱いについて定めるものです。</p>
 
   <h2>1. 収集する情報</h2>
@@ -51,7 +51,7 @@ import LegalLayout from '../../../layouts/LegalLayout.astro';
     <li>ユーザーアカウントの管理</li>
     <li>作品の保存・表示・共有機能の提供</li>
     <li>サブスクリプションの管理</li>
-    <li>AI機能による作品の鑑賞コメント生成</li>
+    <li>AI機能による作品の鑑賞コメント生成・タイトル提案</li>
   </ul>
 
   <h2>4. データの保管</h2>
@@ -64,7 +64,7 @@ import LegalLayout from '../../../layouts/LegalLayout.astro';
   <ul>
     <li><strong>Supabase</strong> - ユーザー認証およびデータ保管</li>
     <li><strong>RevenueCat</strong> - サブスクリプション管理</li>
-    <li><strong>Google AI（Gemini API）</strong> - 作品の鑑賞コメント生成</li>
+    <li><strong>Google AI（Gemini API）</strong> - 作品の鑑賞コメント生成・タイトル提案</li>
   </ul>
 
   <p>各サービスにおけるデータの取り扱いは、各社のプライバシーポリシーに準じます。</p>
@@ -77,10 +77,14 @@ import LegalLayout from '../../../layouts/LegalLayout.astro';
 
   <h2>6. AI機能について</h2>
 
-  <p>本アプリでは、作品の鑑賞コメントを生成するためにGoogle Gemini APIを利用しています。この機能において、作品画像がGoogle Gemini APIに送信されます。</p>
+  <p>本アプリでは、作品の鑑賞コメントの生成とタイトルの提案にGoogle Gemini APIを利用しています。この機能において、次の情報がGoogle Gemini APIに送信されます。バージョン1.3.1以降では運営者のサーバー（Supabase）を経由して送信し、それより前のバージョンではアプリから直接送信します。</p>
+  <ul>
+    <li>作品画像</li>
+    <li>鑑賞コメントの生成時: 作品のタイトルと説明、お子さまのニックネームと制作時の年齢（入力されている場合）</li>
+  </ul>
 
   <div class="bg-amber-50 border-l-4 border-primary p-4 rounded-r-lg text-sm my-6">
-    <strong>重要:</strong> 送信された画像データは、コメント生成の処理にのみ使用されます。AIモデルのトレーニング（学習）には一切使用されません。
+    <strong>重要:</strong> 運営者はGemini APIの有料サービスを利用しています。Googleの規約上、送信された情報はGoogleの製品改善（AIモデルの学習を含む）には使用されません。ただし、不正利用の検知などのため、Googleが一定期間記録を保持することがあります。
   </div>
 
   <h2>7. 利用状況の匿名収集（Firebase Analytics）</h2>
