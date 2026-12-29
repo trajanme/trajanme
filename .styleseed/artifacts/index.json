@@ -104,6 +104,10 @@
     {
       "id": "business",
       "config": "business.json"
+    },
+    {
+      "id": "picolle-view",
+      "config": "picolle-view.json"
     }
   ]
 }
