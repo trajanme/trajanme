@@ -1,0 +1,91 @@
+---
+// GitHub Pages serves this file for every unknown URL. Picolle. invite links
+// (/picolle/invite/{CODE}) have no page of their own, so they are handled here.
+// The address must stay as it is: iOS opens the app for that path.
+import { apps } from '../data/apps';
+
+const appStoreUrl = apps.picolle.appStoreUrl;
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#FAF8F5" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>ページが見つかりません</title>
+  </head>
+  <body>
+    <main id="not-found">
+      <h1>ページが見つかりません</h1>
+      <p>アドレスが変わったか、途中で切れている可能性があります。</p>
+      <a class="primary" href="/">daywizz のトップへ</a>
+    </main>
+
+    <main id="invite" hidden>
+      <p class="brand">Picolle<span>.</span></p>
+      <img src="/images/picolle-ruu.png" alt="" width="112" height="112" />
+      <h1>小さな美術館への招待が届いています</h1>
+      <p>Picolle. は、子どもの絵や工作を美術館のように飾って、家族で見られる iPhone・iPad アプリです。</p>
+      <ol>
+        <li>
+          <h2>アプリを入れる</h2>
+          <a class="primary" href={appStoreUrl}>App Store で見る</a>
+        </li>
+        <li>
+          <h2>このページに戻って、招待を開く</h2>
+          <a class="secondary" id="open-app" href={appStoreUrl}>Picolle. で招待を開く</a>
+        </li>
+      </ol>
+      <section class="code">
+        <h2>Picolleコード</h2>
+        <p id="code"></p>
+        <p class="hint">招待が開かないときは、アプリの設定にある「ファミリー」で、このコードを入力してください。</p>
+      </section>
+      <a class="privacy" href="/apps/picolle/privacy/">プライバシーポリシー</a>
+    </main>
+
+    <script is:inline>
+      (function () {
+        // Same rule as DeepLinkHandler in the app: six letters or digits.
+        var match = location.pathname.match(/^\/picolle\/invite\/([A-Za-z0-9]{6})\/?$/);
+        if (!match) return;
+        var code = match[1].toUpperCase();
+        document.title = '招待が届いています - Picolle.';
+        document.getElementById('code').textContent = code;
+        document.getElementById('open-app').href = 'picolle://invite/' + code;
+        document.getElementById('not-found').hidden = true;
+        document.getElementById('invite').hidden = false;
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { --wall: #faf8f5; --ink: #1a1a2e; --caption: #6b6360; --border: #e8e4df; --coral: #ff6b5e; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--wall); color: var(--ink); font: 16px/1.8 system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif; -webkit-text-size-adjust: 100%; }
+  main { display: grid; justify-items: center; gap: 16px; max-width: 480px; margin: 0 auto; padding: 32px 20px 56px; text-align: center; }
+  #not-found { padding-top: 20vh; }
+  h1 { font: 600 24px/1.5 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif; text-wrap: balance; }
+  h2 { font-size: 16px; line-height: 1.6; }
+  main > p { color: var(--caption); }
+  main > .brand { color: var(--ink); font: 800 20px/1 Georgia, serif; }
+  .brand span { color: var(--coral); }
+  ol { display: grid; gap: 28px; width: 100%; margin-top: 16px; padding: 0; list-style: none; counter-reset: step; }
+  li { display: grid; gap: 12px; counter-increment: step; }
+  li h2::before { content: counter(step) '. '; }
+  .primary, .secondary { display: block; padding: 12px 24px; border: 1px solid var(--ink); border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .primary { background: var(--ink); color: #fff; }
+  .secondary { background: #fff; color: var(--ink); }
+  .code { width: 100%; margin-top: 16px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+  .code h2 { color: var(--caption); font-size: 14px; }
+  #code { font: 700 30px/1.5 ui-monospace, Menlo, monospace; letter-spacing: .18em; text-indent: .18em; user-select: all; -webkit-user-select: all; }
+  .hint { color: var(--caption); font-size: 14px; }
+  .privacy { padding: 8px; color: var(--caption); font-size: 14px; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+</style>
