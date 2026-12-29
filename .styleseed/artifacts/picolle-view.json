@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "picolle-view",
+  "target": {
+    "kind": "route",
+    "locator": "/picolle/view/"
+  },
+  "selection": {
+    "grammar": "editorial-reading",
+    "adapter": "product-ui",
+    "domain": "content",
+    "page": "detail",
+    "recipe": "editorial-authority",
+    "palette": null,
+    "profile": "none",
+    "fallback": "editorial-reading"
+  },
+  "decisions": {
+    "primaryDecision": "Look at a child's artworks from a shared link without an app or sign-in.",
+    "primaryAction": "Scroll through the framed artworks, then optionally open the App Store.",
+    "signatureMove": "Wood-framed artworks on a quiet gallery wall with a serif title; no daywizz site chrome."
+  },
+  "implementation": {
+    "sourceRoots": [
+      "src/pages/picolle/view/index.astro",
+      "public/images/picolle-ruu.png",
+      "src/data"
+    ],
+    "tokenFiles": [
+      "src/pages/picolle/view/index.astro"
+    ]
+  },
+  "validation": {
+    "scoreFloor": 80,
+    "requiredRenders": [
+      {
+        "id": "mobile-loaded",
+        "state": "loaded",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "id": "desktop-loaded",
+        "state": "loaded",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      }
+    ],
+    "temporal": {
+      "required": false,
+      "scenarios": []
+    },
+    "humanAcceptance": true
+  }
+}

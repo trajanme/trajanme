@@ -84,6 +84,10 @@
     {
       "id": "home",
       "config": "home.json"
+    },
+    {
+      "id": "picolle-view",
+      "config": "picolle-view.json"
     }
   ]
 }
