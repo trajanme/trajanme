@@ -482,3 +482,118 @@
     --ss-space-page-inset: 24px;
   }
 }
+
+/* apps-kake-chizu */
+:where([data-styleseed-artifact="apps-kake-chizu"] [data-styleseed-artifact]) {
+  --ss-space-page-inset: initial;
+  --ss-space-section-gap: initial;
+  --ss-space-group-gap: initial;
+  --ss-space-stack-gap: initial;
+  --ss-space-inline-gap: initial;
+  --ss-space-component-inset: initial;
+}
+[data-styleseed-artifact="apps-kake-chizu"] {
+  --ss-space-page-inset: 16px;
+  --ss-space-section-gap: 64px;
+  --ss-space-group-gap: 24px;
+  --ss-space-stack-gap: 8px;
+  --ss-space-inline-gap: 8px;
+  --ss-space-component-inset: 24px;
+}
+@media (min-width: 768px) {
+  [data-styleseed-artifact="apps-kake-chizu"] {
+    --ss-space-page-inset: 24px;
+  }
+}
+
+/* apps-kake-chizu-privacy */
+:where([data-styleseed-artifact="apps-kake-chizu-privacy"] [data-styleseed-artifact]) {
+  --ss-space-page-inset: initial;
+  --ss-space-section-gap: initial;
+  --ss-space-group-gap: initial;
+  --ss-space-stack-gap: initial;
+  --ss-space-inline-gap: initial;
+  --ss-space-component-inset: initial;
+}
+[data-styleseed-artifact="apps-kake-chizu-privacy"] {
+  --ss-space-page-inset: 16px;
+  --ss-space-section-gap: 64px;
+  --ss-space-group-gap: 24px;
+  --ss-space-stack-gap: 8px;
+  --ss-space-inline-gap: 8px;
+  --ss-space-component-inset: 24px;
+}
+@media (min-width: 768px) {
+  [data-styleseed-artifact="apps-kake-chizu-privacy"] {
+    --ss-space-page-inset: 24px;
+  }
+}
+
+/* apps-kake-chizu-terms */
+:where([data-styleseed-artifact="apps-kake-chizu-terms"] [data-styleseed-artifact]) {
+  --ss-space-page-inset: initial;
+  --ss-space-section-gap: initial;
+  --ss-space-group-gap: initial;
+  --ss-space-stack-gap: initial;
+  --ss-space-inline-gap: initial;
+  --ss-space-component-inset: initial;
+}
+[data-styleseed-artifact="apps-kake-chizu-terms"] {
+  --ss-space-page-inset: 16px;
+  --ss-space-section-gap: 64px;
+  --ss-space-group-gap: 24px;
+  --ss-space-stack-gap: 8px;
+  --ss-space-inline-gap: 8px;
+  --ss-space-component-inset: 24px;
+}
+@media (min-width: 768px) {
+  [data-styleseed-artifact="apps-kake-chizu-terms"] {
+    --ss-space-page-inset: 24px;
+  }
+}
+
+/* apps-kake-chizu-support */
+:where([data-styleseed-artifact="apps-kake-chizu-support"] [data-styleseed-artifact]) {
+  --ss-space-page-inset: initial;
+  --ss-space-section-gap: initial;
+  --ss-space-group-gap: initial;
+  --ss-space-stack-gap: initial;
+  --ss-space-inline-gap: initial;
+  --ss-space-component-inset: initial;
+}
+[data-styleseed-artifact="apps-kake-chizu-support"] {
+  --ss-space-page-inset: 16px;
+  --ss-space-section-gap: 64px;
+  --ss-space-group-gap: 24px;
+  --ss-space-stack-gap: 8px;
+  --ss-space-inline-gap: 8px;
+  --ss-space-component-inset: 24px;
+}
+@media (min-width: 768px) {
+  [data-styleseed-artifact="apps-kake-chizu-support"] {
+    --ss-space-page-inset: 24px;
+  }
+}
+
+/* apps-kake-chizu-tokushoho */
+:where([data-styleseed-artifact="apps-kake-chizu-tokushoho"] [data-styleseed-artifact]) {
+  --ss-space-page-inset: initial;
+  --ss-space-section-gap: initial;
+  --ss-space-group-gap: initial;
+  --ss-space-stack-gap: initial;
+  --ss-space-inline-gap: initial;
+  --ss-space-component-inset: initial;
+}
+[data-styleseed-artifact="apps-kake-chizu-tokushoho"] {
+  --ss-space-page-inset: 16px;
+  --ss-space-section-gap: 64px;
+  --ss-space-group-gap: 24px;
+  --ss-space-stack-gap: 8px;
+  --ss-space-inline-gap: 8px;
+  --ss-space-component-inset: 24px;
+}
+@media (min-width: 768px) {
+  [data-styleseed-artifact="apps-kake-chizu-tokushoho"] {
+    --ss-space-page-inset: 24px;
+  }
+}

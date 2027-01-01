@@ -1,5 +1,5 @@
 ---
-import { releasedApps } from '../data/apps';
+import { listedApps } from '../data/apps';
 const currentPath = Astro.url.pathname;
 const links = [{ href: '/about/', label: 'daywizzについて' }, { href: '/business/', label: '事業者支援' }, { href: '/blog/', label: '活動の足跡' }, { href: '/contact/', label: 'お問い合わせ' }];
 const active = (href: string) => currentPath === href || (href === '/blog/' && currentPath.startsWith(href));
@@ -15,10 +15,10 @@ const active = (href: string) => currentPath === href || (href === '/blog/' && c
         <summary>アプリ <span class="chevron" aria-hidden="true"></span></summary>
         <div class="app-menu-panel">
           <p class="eyebrow">暮らしの中の、小さなきっかけ</p>
-          {releasedApps.map(app => (
+          {listedApps.map(app => (
             <a href={`/apps/${app.id}/`} aria-current={currentPath === `/apps/${app.id}/` ? 'page' : undefined}>
               <img src={app.icon} alt="" width="40" height="40" />
-              <span><strong>{app.name}</strong><small>{app.tagline}</small></span>
+              <span><strong>{app.name}{app.comingSoon && <small>（近日公開）</small>}</strong><small>{app.tagline}</small></span>
               <span aria-hidden="true">↗</span>
             </a>
           ))}
@@ -33,7 +33,7 @@ const active = (href: string) => currentPath === href || (href === '/blog/' && c
         <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>ホーム</a>
         <a href="/about/" aria-current={active('/about/') ? 'page' : undefined}>daywizzについて</a>
         <p class="eyebrow">アプリ</p>
-        {releasedApps.map(app => <a href={`/apps/${app.id}/`} aria-current={currentPath.startsWith(`/apps/${app.id}/`) ? 'page' : undefined}><img src={app.icon} alt="" width="28" height="28" />{app.name}<span aria-hidden="true">↗</span></a>)}
+        {listedApps.map(app => <a href={`/apps/${app.id}/`} aria-current={currentPath.startsWith(`/apps/${app.id}/`) ? 'page' : undefined}><img src={app.icon} alt="" width="28" height="28" />{app.name}{app.comingSoon && <small>近日公開</small>}<span aria-hidden="true">↗</span></a>)}
         <a href="/apps/omiya/">omiya <small>準備中</small></a>
         {links.slice(1).map(link => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}</a>)}
       </nav>

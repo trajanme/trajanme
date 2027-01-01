@@ -108,6 +108,26 @@
     {
       "id": "picolle-view",
       "config": "picolle-view.json"
+    },
+    {
+      "id": "apps-kake-chizu",
+      "config": "apps-kake-chizu.json"
+    },
+    {
+      "id": "apps-kake-chizu-privacy",
+      "config": "apps-kake-chizu-privacy.json"
+    },
+    {
+      "id": "apps-kake-chizu-terms",
+      "config": "apps-kake-chizu-terms.json"
+    },
+    {
+      "id": "apps-kake-chizu-support",
+      "config": "apps-kake-chizu-support.json"
+    },
+    {
+      "id": "apps-kake-chizu-tokushoho",
+      "config": "apps-kake-chizu-tokushoho.json"
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-import { releasedApps } from '../data/apps';
+import { listedApps } from '../data/apps';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
       </nav>
       <nav aria-label="アプリ一覧">
         <h2>アプリ</h2>
-        {releasedApps.map(app => <a href={`/apps/${app.id}/`}>{app.name}<span aria-hidden="true">↗</span></a>)}
+        {listedApps.map(app => <a href={`/apps/${app.id}/`}><span class="whitespace-nowrap">{app.name}</span>{app.comingSoon && <small class="whitespace-nowrap">近日公開</small>}<span aria-hidden="true">↗</span></a>)}
         <a href="/apps/omiya/">omiya <small>準備中</small></a>
       </nav>
       <nav aria-label="外部リンク">
