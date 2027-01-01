@@ -24,6 +24,8 @@ export interface AppInfo {
     tokushoho: boolean;
   };
   released: boolean;
+  // Announced apps that are listed with the others before the store release.
+  comingSoon?: boolean;
   // Tools for local businesses are listed apart from the everyday-life apps.
   business?: boolean;
   thumbnail?: { src: string; alt: string };
@@ -67,6 +69,25 @@ export const apps: Record<string, AppInfo> = {
     released: true,
     thumbnail: { src: '/images/thumb-pawsteps.webp', alt: 'PawSteps 歩くほど、相棒が喜ぶ。' },
   },
+  // On release: set appStoreId / appStoreUrl / releaseDate, set released: true,
+  // and remove comingSoon and status.
+  'kake-chizu': {
+    id: 'kake-chizu',
+    name: 'かけーちず',
+    tagline: '家族のつながりを、もっと身近に。',
+    description: '家族の写真やプロフィールを登録して、世代を超えたつながりを見やすい家系図に。誕生日や記念日、お祝いの記録もまとめて管理できるアプリです。',
+    color: 'kake-chizu',
+    bgColor: 'kake-chizu-bg',
+    icon: '/images/kake-chizu/icon.png',
+    contactEmail: 'support@daywizz.com',
+    platforms: ['iOS'],
+    appStoreUrl: undefined,
+    pages: { support: true, privacy: true, terms: true, tokushoho: true },
+    released: false,
+    comingSoon: true,
+    thumbnail: { src: '/images/thumb-kake-chizu.webp', alt: 'かけーちず 家族のつながりを、もっと身近に。' },
+    status: '近日公開',
+  },
   nagalane: {
     id: 'nagalane',
     name: 'ナガレーン',
@@ -105,4 +126,6 @@ export const releasedProducts = appList
   .filter(app => app.released)
   .sort((a, b) => (b.releaseDate ?? '').localeCompare(a.releaseDate ?? ''));
 export const releasedApps = releasedProducts.filter(app => !app.business);
+// Released apps first, then the announced ones.
+export const listedApps = [...releasedApps, ...appList.filter(app => app.comingSoon)];
 export const businessTools = releasedProducts.filter(app => app.business);

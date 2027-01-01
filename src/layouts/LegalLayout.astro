@@ -6,13 +6,16 @@ interface Props {
   title: string;
   lastUpdated?: string;
   appId?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
 }
 
-const { title, lastUpdated, appId } = Astro.props;
+const { title, lastUpdated, appId, seoTitle, seoDescription, ogImage } = Astro.props;
 ---
 
 {appId ? (
-  <AppLayout appId={appId}>
+  <AppLayout appId={appId} title={seoTitle} description={seoDescription} ogImage={ogImage}>
     <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <header class="mb-8 sm:mb-10">
         <h1 class="text-xl sm:text-2xl font-bold text-gray-900">{title}</h1>

@@ -1,0 +1,42 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import { apps } from '../../../data/apps';
+
+const app = apps['kake-chizu'];
+
+const faqItems = [
+  { question: '無料で何人まで登録できますか？', answer: '無料版では50人まで登録できます。故人も人数に含まれます。' },
+  { question: '50人を超えるとどうなりますか？', answer: '無料版では51人目以降を追加できません。追加するには買い切り版をご購入ください。登録済みの方の閲覧・編集やバックアップの作成は、そのままご利用いただけます。なお、50人を超えるバックアップを復元するときは、買い切り版の購入または購入の復元が必要になる場合があります。' },
+  { question: '買い切り版では何ができますか？', answer: '登録人数の上限がなくなり、広告が表示されなくなります。誕生日、結婚記念日、還暦や古希などのお祝いをまとめて見られる「お祝いタイムライン」も使えるようになります。' },
+  { question: '毎月料金が発生しますか？', answer: 'いいえ。買い切り版は300円（日本国内価格）の一度だけのお支払いで、自動更新はありません。' },
+  { question: '購入を復元するにはどうすればよいですか？', answer: '購入したときと同じApple Accountでサインインした状態で、歯車の設定画面から「購入・復元（買い切り）」を開き、「購入を復元」を押してください。' },
+  { question: '機種変更時にデータを移行できますか？', answer: 'はい。移行元の端末でバックアップファイルを作成し、移行先の端末で「ファイルから復元」を選んでください。復元すると、移行先の端末にあるデータは置き換わります。買い切り版の購入情報はバックアップに含まれないため、移行先で「購入を復元」を行ってください。' },
+  { question: '家族の情報は外部に送信されますか？', answer: '登録した家族の情報や写真を、運営者のサーバーに送信することはありません。無料版では広告の配信に必要な端末の情報がGoogleに送信されますが、家族の情報は広告に使いません。バックアップや画像をご自身で共有した場合は、選んだ保存先や相手に渡ります。' },
+  { question: 'バックアップはどうすればよいですか？', answer: '歯車の設定画面で「バックアップを作成」を押し、共有画面の「ファイルに保存」などで保管してください。バックアップファイルは暗号化されていません。ご自身だけが開ける場所に保存し、他の人に送るときは十分ご注意ください。' },
+  { question: '家系図を画像として保存できますか？', answer: 'はい。家系図の画面にあるカメラのボタンから、表示している範囲の家系図を画像にできます。画像には名前などの個人情報が含まれるため、共有先にご注意ください。' },
+  { question: '登録した情報を削除できますか？', answer: 'はい。人物はプロフィール画面の「人物を削除」で一人ずつ削除できます。まとめて削除する場合は、歯車の設定画面の「家族データを一括削除」を使ってください。削除した情報は元に戻せません。作成済みのバックアップファイルや保存した画像は、別途削除してください。' },
+  { question: 'Android版はありますか？', answer: '現在はiOS版を近日公開する予定です。Android版は今後対応予定です。' },
+];
+---
+
+<AppLayout appId="kake-chizu" title="サポート・よくある質問 - かけーちず | daywizz" description="かけーちずの料金、購入の復元、機種変更、バックアップ、データの削除についてのよくある質問とお問い合わせ先です。">
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h1 class="text-gray-900">サポート・よくある質問</h1>
+      <p class="mt-2 text-base text-gray-600">{app.name}の使い方と、お問い合わせ先のご案内です。</p>
+
+      <div class="mt-10">
+        <h2 class="text-gray-900 mb-4">よくある質問（FAQ）</h2>
+        <FaqSection items={faqItems} />
+      </div>
+
+      <div class="mt-10 rounded-xl bg-surface border border-gray-200 p-8 text-center">
+        <h2 class="text-gray-900">お問い合わせ</h2>
+        <p class="mt-2 text-base text-gray-600">解決しない場合は、お気軽にお問い合わせください。ご利用の端末、iOSとアプリのバージョン、起きたことを添えていただけると助かります。家族の個人情報やバックアップファイルは送らないでください。</p>
+        <p class="mt-5"><a href="/contact/" class="button button-secondary">お問い合わせページへ</a></p>
+        <p class="mt-4 text-base text-gray-600">メール: <a class="underline" href={`mailto:${app.contactEmail}`}>{app.contactEmail}</a></p>
+      </div>
+    </div>
+  </section>
+</AppLayout>

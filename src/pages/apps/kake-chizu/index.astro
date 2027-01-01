@@ -1,0 +1,118 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { apps } from '../../../data/apps';
+
+const app = apps['kake-chizu'];
+
+// Replace these files under public/images/kake-chizu/ to update the screenshots.
+// They show the fictional sample family bundled with the app.
+const screenshots = [
+  { src: '/images/kake-chizu/screen-tree.webp', alt: '架空の9人の家族を表示した家系図の画面' },
+  { src: '/images/kake-chizu/screen-list.webp', alt: '年齢や誕生日が並ぶ家族一覧の画面' },
+  { src: '/images/kake-chizu/screen-timeline.webp', alt: '誕生日が日付順に並ぶお祝いタイムラインの画面' },
+  { src: '/images/kake-chizu/screen-profile.webp', alt: '人物のプロフィールを編集する画面' },
+];
+
+const featureGroups = [
+  {
+    icon: 'ri-organization-chart',
+    title: '写真つきの家系図',
+    items: ['親子・配偶者・兄弟姉妹を登録', '離婚・再婚・死別・養子などの関係にも対応', '自分から見た続柄を表示', '表示する範囲を切り替え', '家系図を画像として保存'],
+  },
+  {
+    icon: 'ri-contacts-book-2-line',
+    title: '家族のプロフィール',
+    items: ['生年月日・年齢・和暦・干支・星座', '故人の生没年と享年', '家族一覧の検索・並び替え・グループ分け', 'バックアップファイルの作成と復元'],
+  },
+  {
+    icon: 'ri-cake-2-line',
+    title: 'お祝いタイムライン（買い切り版）',
+    items: ['誕生日・結婚記念日', '還暦・古希などの長寿祝い、お年玉', 'オリジナルのお祝いを登録', '贈り物やお祝いの内容をメモ'],
+  },
+];
+
+const plans = [
+  { name: '無料版', price: '無料', features: ['50人まで登録できます', '家系図の基本機能・画像保存・バックアップ', '家族一覧の下にバナー広告を表示'] },
+  { name: '買い切り版', price: '300円', priceNote: '一度だけのお支払い・自動更新なし', features: ['登録人数の上限なし', '広告を表示しません', 'お祝いタイムラインが使えます', '購入の復元に対応'], recommended: true },
+];
+---
+
+<AppLayout appId="kake-chizu" title="かけーちず - 写真でつくる家族の家系図アプリ | daywizz" ogImage="/images/kake-chizu/ogp.png">
+  <section class="py-14 md:py-20 bg-[var(--color-kake-chizu-bg)]">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <img src={app.icon} alt="" width="104" height="104" class="w-26 h-26 rounded-2xl mx-auto" />
+      <h1 class="mt-5 font-bold text-gray-900">{app.name}</h1>
+      <p class="product-tagline mt-3 text-xl md:text-2xl font-bold text-primary">{app.tagline}</p>
+      <p class="mt-4 text-base md:text-lg text-gray-700 max-w-xl mx-auto">{app.description}</p>
+      <div class="mt-7">
+        {app.appStoreUrl ? (
+          <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" class="button button-secondary">App Storeで見る <span class="sr-only">（新しいタブ）</span><span aria-hidden="true">↗</span></a>
+        ) : (
+          <p class="inline-block rounded-full border border-primary bg-surface px-6 py-3 text-base font-bold text-primary">iOS版 近日公開</p>
+        )}
+      </div>
+      <p class="mt-3 text-sm text-gray-600">基本無料（アプリ内課金あり）・Android版は今後対応予定</p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-surface overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4">
+      <div tabindex="0" role="region" aria-label="かけーちずの画面。横にスクロールしてご覧ください" class="gallery-scroll flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory">
+        {screenshots.map((ss) => (
+          <div class="snap-center shrink-0 first:ml-auto last:mr-auto">
+            <img src={ss.src} alt={ss.alt} width="780" height="1688" class="h-[480px] sm:h-[540px] w-auto max-w-none rounded-2xl border border-gray-200" loading="lazy" />
+          </div>
+        ))}
+      </div>
+      <p class="mt-2 text-center text-sm text-gray-500">画面の家族は架空のサンプルです。開発中の画面のため、実際の表示と異なる場合があります。</p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-center text-gray-900">できること</h2>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featureGroups.map((group) => (
+          <div class="rounded-xl border border-gray-200 bg-surface p-6">
+            <i class={`${group.icon} text-3xl text-primary`} aria-hidden="true"></i>
+            <h3 class="mt-3 text-gray-900">{group.title}</h3>
+            <ul class="mt-4 space-y-2">
+              {group.items.map((item) => (
+                <li class="flex items-start gap-2 text-base text-gray-700"><i class="ri-check-line text-primary shrink-0" aria-hidden="true"></i><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-[var(--color-kake-chizu-bg)]">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-center text-gray-900">料金プラン</h2>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {plans.map((plan) => (
+          <div class:list={['rounded-xl border p-6 bg-surface', plan.recommended ? 'border-primary' : 'border-gray-200']}>
+            <h3 class="text-gray-900">{plan.name}</h3>
+            <p class="mt-1 text-3xl font-bold text-primary">{plan.price}</p>
+            {plan.priceNote && <p class="mt-1 text-sm text-gray-600">{plan.priceNote}</p>}
+            <ul class="mt-4 space-y-2">
+              {plan.features.map((f) => (
+                <li class="flex items-start gap-2 text-base text-gray-700"><i class="ri-check-line text-primary shrink-0" aria-hidden="true"></i><span>{f}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-center text-sm text-gray-600">価格は日本国内のApp Storeの価格です。</p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-center text-gray-900">家族の情報は、お使いの端末に</h2>
+      <p class="mt-5 text-base text-gray-700">アカウント登録は不要です。登録した家族の情報と写真は端末内に保存し、運営者のサーバーには送信しません。無料版では Google AdMob の広告を表示するため、広告の配信に必要な端末の情報が Google に送信されます。家族の情報を広告に使うことはありません。</p>
+      <p class="mt-4"><a href="/apps/kake-chizu/privacy/" class="text-link">プライバシーポリシーを読む <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</AppLayout>
